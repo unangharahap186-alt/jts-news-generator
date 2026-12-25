@@ -84,7 +84,7 @@
 <body>
 <header>
   <h1>JTS News Generator</h1>
-  <span>Template berita @JKT48TERBAIK &middot; 1080&times;1350 (4:5) &middot; v1.7</span>
+  <span>Template berita @JKT48TERBAIK &middot; 1080&times;1350 (4:5) &middot; v1.8</span>
 </header>
 <main>
   <div class="panel">
@@ -192,7 +192,7 @@ overlayEnd.onload   = () => { overlayEndDark   = makeDarkFooter(overlayEnd);   d
 let cover = null;          // media object
 let slides = [];           // media objects for slide 2..n
 let current = 0;           // 0 = cover, 1.. = slides[current-1]
-let themeMode = 'auto';    // auto | black | white | manual
+let themeMode = 'manual';  // auto | black | white | manual — tiap dibuka mulai ungu lilac default
 let autoColor = '#6f6aa2';
 let manualColor = '#6f6aa2';
 let rafId = null;
@@ -534,7 +534,7 @@ $('coverInput').onchange=async e=>{
     $('coverName').textContent = 'Cover: '+file.name;
     autoColor = extractAutoColor(cover);
     current = 0;
-    setStatus('Cover masuk. Warna otomatis: '+autoColor.toUpperCase());
+    setStatus(themeMode==='auto' ? 'Cover masuk. Warna otomatis: '+autoColor.toUpperCase() : 'Cover masuk.');
     refresh();
   }catch(err){ setStatus('Gagal membaca file cover itu, Sir. Coba file lain.'); }
   e.target.value='';
@@ -708,7 +708,6 @@ function saveState(){
     localStorage.setItem('jts-news', JSON.stringify({
       label:$('labelInput').value, headline:$('headlineInput').value,
       body:$('bodyInput').value, showLabel:$('showLabel').checked,
-      themeMode, manualColor, autoColor,
       gradHeight:$('gradHeight').value, gradStrength:$('gradStrength').value,
       blur:$('blurRange').value
     }));
@@ -722,9 +721,8 @@ function loadState(){
     $('headlineInput').value=(s.headline==='Lagu Baru, Kostum Baru Minerva Land')?'isi headline di sini gusy':(s.headline??'isi headline di sini gusy');
     $('bodyInput').value=(s.body&&s.body.startsWith('Minerva Land merilis lagu'))?'isi berita di sini gusy':(s.body??'isi berita di sini gusy');
     $('showLabel').checked=s.showLabel!==false;
-    themeMode=s.themeMode||'auto';
-    manualColor=s.manualColor||'#6f6aa2';
-    autoColor=s.autoColor||'#6f6aa2';
+    // warna tidak dipulihkan dari sesi terakhir: selalu ungu lilac default tiap aplikasi dibuka
+    themeMode='manual'; manualColor='#6f6aa2'; autoColor='#6f6aa2';
     $('colorPick').value=manualColor;
     $('gradHeight').value=s.gradHeight||52;
     $('gradStrength').value=s.gradStrength||100;
