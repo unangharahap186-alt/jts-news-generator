@@ -84,7 +84,7 @@
 <body>
 <header>
   <h1>JTS News Generator</h1>
-  <span>Template berita @JKT48TERBAIK &middot; 1080&times;1350 (4:5) &middot; v1.8</span>
+  <span>Template berita @JKT48TERBAIK &middot; 1080&times;1350 (4:5) &middot; v1.9</span>
 </header>
 <main>
   <div class="panel">
@@ -703,34 +703,21 @@ $('dlVideoBtn').onclick=async()=>{
 };
 
 /* ---------- persistence (teks & pengaturan, bukan file) ---------- */
-function saveState(){
-  try{
-    localStorage.setItem('jts-news', JSON.stringify({
-      label:$('labelInput').value, headline:$('headlineInput').value,
-      body:$('bodyInput').value, showLabel:$('showLabel').checked,
-      gradHeight:$('gradHeight').value, gradStrength:$('gradStrength').value,
-      blur:$('blurRange').value
-    }));
-  }catch(e){}
-}
+function saveState(){ /* tidak ada yang disimpan: tiap dibuka semua fresh default */ }
 function loadState(){
-  try{
-    const s=JSON.parse(localStorage.getItem('jts-news')||'null');
-    if(!s) return;
-    $('labelInput').value=s.label??'NEWS!';
-    $('headlineInput').value=(s.headline==='Lagu Baru, Kostum Baru Minerva Land')?'isi headline di sini gusy':(s.headline??'isi headline di sini gusy');
-    $('bodyInput').value=(s.body&&s.body.startsWith('Minerva Land merilis lagu'))?'isi berita di sini gusy':(s.body??'isi berita di sini gusy');
-    $('showLabel').checked=s.showLabel!==false;
-    // warna tidak dipulihkan dari sesi terakhir: selalu ungu lilac default tiap aplikasi dibuka
-    themeMode='manual'; manualColor='#6f6aa2'; autoColor='#6f6aa2';
-    $('colorPick').value=manualColor;
-    $('gradHeight').value=s.gradHeight||52;
-    $('gradStrength').value=s.gradStrength||100;
-    $('blurRange').value=s.blur||30;
-    $('gradHeightVal').textContent=$('gradHeight').value+'%';
-    $('gradStrengthVal').textContent=$('gradStrength').value+'%';
-    $('blurVal').textContent=$('blurRange').value;
-  }catch(e){}
+  // semua fresh default tiap aplikasi dibuka, tidak ada yang dipulihkan dari sesi terakhir
+  $('labelInput').value='NEWS!';
+  $('headlineInput').value='isi headline di sini gusy';
+  $('bodyInput').value='isi berita di sini gusy';
+  $('showLabel').checked=true;
+  themeMode='manual'; manualColor='#6f6aa2'; autoColor='#6f6aa2';
+  $('colorPick').value=manualColor;
+  $('gradHeight').value=52;
+  $('gradStrength').value=100;
+  $('blurRange').value=30;
+  $('gradHeightVal').textContent='52%';
+  $('gradStrengthVal').textContent='100%';
+  $('blurVal').textContent='30';
 }
 loadState();
 refresh();
